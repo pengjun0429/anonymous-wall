@@ -1,0 +1,12 @@
+name = "anonymous-wall"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+routes = [
+  { pattern = "zhidao.dpdns.org/api/*", zone_id = "b6d3419c99b5f295526b24f8b8854fc3" },
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "anonymous-wall"
+database_id = "d805df56-d871-437a-adad-741df755870f"

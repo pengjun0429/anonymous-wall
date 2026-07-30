@@ -1,0 +1,11 @@
+{
+  "name": "chaio-profile",
+  "version": "1.0.0",
+  "description": "VTuber 喬麥麵 個人介紹頁",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@vercel/kv": "^3.0.0"
+  }
+}

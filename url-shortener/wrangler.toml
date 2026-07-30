@@ -1,0 +1,8 @@
+name = "url-shortener"
+pages_build_output_dir = "."
+compatibility_date = "2025-04-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "url-shortener"
+database_id = "520a1607-0346-4a57-8e65-d410f780d488"

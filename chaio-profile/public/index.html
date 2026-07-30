@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>喬麥麵 · vtuber.chaio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <header class="banner-wrap">
+    <div class="banner" id="bannerImg"></div>
+  </header>
+
+  <main class="container">
+    <div class="avatar-wrap" id="avatarWrap">
+      <img id="avatarImg" src="" alt="avatar">
+    </div>
+    <div class="profile-header">
+      <h1 id="displayName" data-field="name">vtuber.喬麥麵</h1>
+      <p class="handle" id="displayHandle" data-field="handle">@vtuber-chaio</p>
+      <div class="stats">
+        <span><strong id="subCount" data-field="subs">2.33K</strong> 訂閱</span>
+        <span><strong id="videoCount" data-field="videos">8</strong> 影片</span>
+      </div>
+    </div>
+
+    <section class="bio">
+      <h2>🧾 自我介紹</h2>
+      <div id="bioContent" data-field="bio">
+        <p>我是高中生新人 VTuber，請多指教！🎉</p>
+        <p>目前就讀設計科，平常喜歡 <strong>繪圖 🎨／唱歌 🎤／遊戲 🎮／Cover 🎵</strong></p>
+        <p>V 皮、周邊、封面、Logo 全部都是自己創作的 💪</p>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <div class="card">
+        <h3>📺 YouTube</h3>
+        <p><a id="ytLink" data-field="yt" href="https://www.youtube.com/@vtuber-chaio" target="_blank">@vtuber-chaio</a></p>
+      </div>
+      <div class="card">
+        <h3>📸 Instagram</h3>
+        <p><a id="igLink" data-field="ig" href="https://www.instagram.com/vtuber_chaio" target="_blank">@vtuber_chaio</a></p>
+      </div>
+      <div class="card">
+        <h3>🎂 身分</h3>
+        <p id="identityText" data-field="identity">高中生 · 個人勢台 V · 設計科</p>
+      </div>
+      <div class="card">
+        <h3>🎯 興趣</h3>
+        <p id="hobbyText" data-field="hobby">繪圖 · 唱歌 · 遊戲 · Cover</p>
+      </div>
+    </section>
+
+    <section class="discord-section">
+      <h2>💬 Discord</h2>
+      <a id="discordLink" href="https://discord.gg/F32rncpj2F" target="_blank" class="discord-btn">
+        <span>⚡ 加入 Discord 群組</span>
+        <small class="discord-invite">discord.gg/<span data-field="discord">1483092462565199944</span></small>
+      </a>
+      <iframe id="discordWidget" src="https://discord.com/widget?id=1524707909974626435&theme=dark" width="100%" height="360" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+    </section>
+
+    <button class="edit-btn" id="openLoginBtn">✏️ 編輯個人檔案</button>
+  </main>
+
+  <!-- ====== 登入 Modal ====== -->
+  <div class="modal-overlay hidden" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" id="closeLoginBtn">&times;</button>
+      <h2>🔐 管理員登入</h2>
+      <form id="loginForm">
+        <label>帳號</label>
+        <input type="text" id="loginUser" placeholder="帳號" required>
+        <label>密碼</label>
+        <input type="password" id="loginPass" placeholder="密碼" required>
+        <p class="error-msg hidden" id="loginError">帳號或密碼錯誤</p>
+        <button type="submit">登入</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

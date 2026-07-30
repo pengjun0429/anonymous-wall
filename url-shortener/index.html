@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>免費短網址工具</title>
+  <meta name="description" content="網址簡化-URL-Shortener 是一個免費的網址縮短服務，讓您快速將長網址轉換為簡潔短連結。支援自訂短碼、點擊統計，登入 Google 即可管理您的短網址。">
+  <meta name="keywords" content="短網址,URL Shortener,短連結,縮網址,免費,網址簡化">
+  <meta name="google-site-verification" content="xnYNVguTRbKTgCnm2G6dSsia-5sz4zhHHjw4aEUyN5I" />
+  <meta property="og:title" content="網址簡化-URL-Shortener | 免費短網址工具">
+  <meta property="og:description" content="網址簡化-URL-Shortener 是一個免費的網址縮短服務，快速將長網址轉換為簡潔短連結，支援自訂短碼與點擊統計。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zhidao.dpdns.org">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="網址簡化-URL-Shortener | 免費短網址工具">
+  <meta name="twitter:description" content="網址簡化-URL-Shortener 免費網址縮短服務，快速將長網址轉換為簡潔短連結。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0f;
+      --bg-gradient: radial-gradient(ellipse 70% 55% at 50% -8%, rgba(99,102,241,0.07) 0%, transparent 60%),
+                     radial-gradient(ellipse 45% 35% at 85% 85%, rgba(244,114,182,0.05) 0%, transparent 50%);
+      --text: #eef1f8;
+      --text-muted: #8892a8;
+      --text-dim: #5b6479;
+      --text-placeholder: #383f52;
+      --glass-bg: rgba(18,22,36,0.65);
+      --glass-border: rgba(255,255,255,0.06);
+      --glass-shadow: 0 8px 40px rgba(0,0,0,0.35);
+      --input-bg: rgba(0,0,0,0.3);
+      --input-border: rgba(255,255,255,0.07);
+      --input-shadow: rgba(99,102,241,0.1);
+      --btn-border: rgba(255,255,255,0.12);
+      --btn-hover-bg: rgba(255,255,255,0.06);
+      --btn-hover-border: rgba(255,255,255,0.2);
+      --brand-from: #6366f1;
+      --brand-to: #a78bfa;
+      --brand-glow: rgba(99,102,241,0.25);
+      --accent: #f472b6;
+      --url-color: #67e8f9;
+      --result-bg: rgba(99,102,241,0.04);
+      --result-border: rgba(99,102,241,0.12);
+      --toast-bg: rgba(18,22,36,0.92);
+      --toast-border: rgba(99,102,241,0.2);
+      --footer-border: rgba(255,255,255,0.03);
+      --footer-text: #383f52;
+      --error: #fb7185;
+      --success: #34d399;
+      --section-line: linear-gradient(90deg, rgba(255,255,255,0.06), transparent);
+      --feature-bg: rgba(18,22,36,0.4);
+      --feature-border: rgba(255,255,255,0.04);
+      --nav-border: rgba(255,255,255,0.04);
+      --selection: rgba(99,102,241,0.3);
+    }
+    .light {
+      --bg: #f5f6fa;
+      --bg-gradient: radial-gradient(ellipse 70% 55% at 50% -8%, rgba(99,102,241,0.04) 0%, transparent 60%),
+                     radial-gradient(ellipse 45% 35% at 85% 85%, rgba(244,114,182,0.03) 0%, transparent 50%);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-dim: #94a3b8;
+      --text-placeholder: #cbd5e1;
+      --glass-bg: rgba(255,255,255,0.72);
+      --glass-border: rgba(0,0,0,0.06);
+      --glass-shadow: 0 8px 40px rgba(0,0,0,0.06);
+      --input-bg: rgba(0,0,0,0.02);
+      --input-border: rgba(0,0,0,0.1);
+      --input-shadow: rgba(99,102,241,0.12);
+      --btn-border: rgba(0,0,0,0.1);
+      --btn-hover-bg: rgba(0,0,0,0.04);
+      --btn-hover-border: rgba(0,0,0,0.18);
+      --result-bg: rgba(99,102,241,0.05);
+      --result-border: rgba(99,102,241,0.18);
+      --toast-bg: rgba(255,255,255,0.95);
+      --toast-border: rgba(99,102,241,0.3);
+      --footer-border: rgba(0,0,0,0.04);
+      --footer-text: #94a3b8;
+      --error: #f43f5e;
+      --success: #10b981;
+      --section-line: linear-gradient(90deg, rgba(0,0,0,0.06), transparent);
+      --feature-bg: rgba(255,255,255,0.6);
+      --feature-border: rgba(0,0,0,0.04);
+      --nav-border: rgba(0,0,0,0.05);
+      --selection: rgba(99,102,241,0.2);
+    }
+
+    ::selection { background: var(--selection); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      transition: background 0.35s, color 0.35s;
+      background-image: var(--bg-gradient);
+    }
+    .container { max-width: 820px; margin: 0 auto; padding: 0 1.5rem; }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 0; border-bottom: 1px solid var(--nav-border);
+    }
+    .nav-start { display: flex; align-items: center; gap: 1rem; }
+    .logo {
+      font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .logo span { font-weight: 400; opacity: 0.4; -webkit-text-fill-color: var(--text); }
+    .theme-btn {
+      background: none; border: none; color: var(--text-muted); cursor: pointer;
+      font-size: 1.1rem; padding: 0.25rem; line-height: 1; transition: color 0.2s;
+    }
+    .theme-btn:hover { color: var(--text); }
+
+    .hero { text-align: center; padding: 4rem 0 3rem; }
+    .hero h1 {
+      font-size: 2.85rem; font-weight: 800; letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--text) 0%, #818cf8 45%, #f472b6 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+    .hero p { margin-top: 1.1rem; font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    .section { margin-bottom: 2rem; }
+    .section-label {
+      display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem;
+      font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim);
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--section-line); }
+
+    .glass {
+      background: var(--glass-bg); backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow); border-radius: 16px; padding: 1.75rem;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .glass:focus-within { border-color: rgba(99,102,241,0.3); }
+
+    .features {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 2rem;
+    }
+    .feature {
+      background: var(--feature-bg); backdrop-filter: blur(8px);
+      border: 1px solid var(--feature-border); border-radius: 12px;
+      padding: 1.25rem; text-align: center; transition: background 0.3s;
+    }
+    .feature-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .feature-title { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+    .feature-desc { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem; line-height: 1.4; }
+
+    .input-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-end; }
+    .input-group { flex: 1; min-width: 180px; }
+    .input-group label {
+      display: block; font-size: 0.75rem; font-weight: 500; color: var(--text-dim);
+      margin-bottom: 0.4rem; letter-spacing: 0.02em;
+    }
+    input {
+      width: 100%; background: var(--input-bg); border: 1px solid var(--input-border);
+      border-radius: 10px; padding: 0.75rem 1rem; color: var(--text); font-size: 0.9rem;
+      outline: none; transition: border-color 0.25s, box-shadow 0.25s, background 0.3s;
+      font-family: inherit;
+    }
+    input:focus { border-color: rgba(99,102,241,0.4); box-shadow: 0 0 0 3px var(--input-shadow); }
+    input:disabled { opacity: 0.4; cursor: not-allowed; }
+    input::placeholder { color: var(--text-placeholder); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      background: transparent; border: 1px solid var(--btn-border);
+      color: var(--text); padding: 0.65rem 1.25rem; border-radius: 10px; cursor: pointer;
+      font-size: 0.85rem; font-weight: 500; font-family: inherit;
+      transition: all 0.2s; white-space: nowrap; height: 44px; backdrop-filter: blur(4px);
+    }
+    .btn:hover { background: var(--btn-hover-bg); border-color: var(--btn-hover-border); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-from), #a78bfa);
+      border: none; color: #fff; font-weight: 600;
+    }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 4px 24px var(--brand-glow); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-sm { padding: 0.4rem 0.85rem; height: 32px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-danger { color: var(--error); border-color: rgba(251,113,133,0.25); }
+    .btn-danger:hover { background: rgba(251,113,133,0.08); border-color: rgba(251,113,133,0.4); }
+    .btn-ghost { border: none; background: transparent; padding: 0.4rem 0.6rem; height: auto; border-radius: 0; }
+    .btn-ghost:hover { background: transparent; }
+
+    .user-area { display: flex; align-items: center; gap: 0.6rem; }
+    .user-area img { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(99,102,241,0.2); }
+    .user-area .name { font-size: 0.85rem; font-weight: 500; }
+
+    .result-box {
+      margin-top: 1rem; display: flex; align-items: center; gap: 0.75rem;
+      background: var(--result-bg); border: 1px solid var(--result-border);
+      padding: 0.85rem 1.1rem; border-radius: 12px; animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .result-body { flex: 1; min-width: 0; }
+    .result-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 0.15rem; }
+    .result-url { font-size: 0.9rem; color: var(--url-color); word-break: break-all; font-weight: 500; }
+    .result-meta { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem; }
+    .result-meta a { color: var(--error); text-decoration: none; }
+    .result-meta a:hover { text-decoration: underline; }
+
+    .btn-copy {
+      background: transparent; border: 1px solid rgba(99,102,241,0.25);
+      color: #818cf8; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;
+      font-size: 0.8rem; font-weight: 500; font-family: inherit; transition: all 0.2s; white-space: nowrap; height: 36px; backdrop-filter: blur(4px);
+    }
+    .btn-copy:hover { background: rgba(99,102,241,0.08); border-color: rgba(99,102,241,0.4); }
+    .btn-copy.copied { background: rgba(52,211,153,0.1); border-color: rgba(52,211,153,0.3); color: var(--success); }
+
+    .my-list { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .my-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: var(--result-bg); border: 1px solid var(--result-border);
+      padding: 0.7rem 1rem; border-radius: 10px; animation: fadeIn 0.3s ease;
+    }
+    .my-item .code { font-weight: 600; color: var(--url-color); font-size: 0.85rem; min-width: 90px; }
+    .my-item .target { flex: 1; font-size: 0.8rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .my-item .clicks { font-size: 0.75rem; color: var(--text-dim); white-space: nowrap; }
+    .my-item .actions { display: flex; gap: 0.35rem; }
+
+    .overlay {
+      position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(12px); animation: fadeIn 0.3s ease;
+    }
+    .overlay.hidden { display: none; }
+    .overlay-box {
+      background: var(--glass-bg); backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border); border-radius: 20px;
+      box-shadow: var(--glass-shadow); padding: 2.5rem 2rem; max-width: 460px; width: 90%;
+      text-align: center;
+    }
+    .overlay-box h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .overlay-box p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .overlay-box .policy-links { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.25rem; }
+    .overlay-box .policy-links a { color: #818cf8; text-decoration: none; font-size: 0.85rem; }
+    .overlay-box .policy-links a:hover { text-decoration: underline; }
+    .overlay-box label { display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text); cursor: pointer; margin-bottom: 1.25rem; }
+    .overlay-box input[type=checkbox] { width: 16px; height: 16px; accent-color: #6366f1; cursor: pointer; }
+
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      background: var(--toast-bg); backdrop-filter: blur(12px);
+      border: 1px solid var(--toast-border); color: var(--text);
+      padding: 0.75rem 1.25rem; border-radius: 10px; font-size: 0.85rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5); display: none; animation: fadeIn 0.2s ease;
+    }
+
+    footer { text-align: center; padding: 2rem 0 2.5rem; border-top: 1px solid var(--footer-border); margin-top: 2rem; }
+    footer p { font-size: 0.75rem; color: var(--footer-text); line-height: 1.8; }
+    footer a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--text-muted); text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .hero { padding: 2.5rem 0 2rem; }
+      .features { grid-template-columns: 1fr; }
+      .input-row { flex-direction: column; }
+      .input-group { min-width: 0; }
+      .btn:not(.btn-sm):not(.btn-ghost) { width: 100%; }
+      .result-box, .my-item { flex-direction: column; text-align: center; }
+      .btn-copy { width: 100%; }
+      .my-item .target { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <nav>
+      <div class="nav-start">
+        <div class="logo">網址簡化<span>-URL-Shortener</span></div>
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換主題">🌙</button>
+      </div>
+      <div class="user-area" id="userArea"></div>
+    </nav>
+
+    <div class="hero">
+      <h1>把長網址變短，就是這麼簡單</h1>
+      <p><strong>網址簡化-URL-Shortener</strong> 是一個免費的網址縮短服務（URL Shortener）。您可以在這裡將長網址轉換為簡潔短連結，或查詢現有短碼的目標網址。<br>登入 Google 帳號後，即可自訂短碼、查看點擊次數，以及管理您建立的所有短網址。</p>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">快速建立</div>
+        <div class="feature-desc">貼上網址立即產生短連結</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔐</div>
+        <div class="feature-title">自訂短碼</div>
+        <div class="feature-desc">登入 Google 即可自訂個人化短碼</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">自動過期</div>
+        <div class="feature-desc">一般短碼 100 天後自動失效</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">建立短連結</div>
+      <div class="glass">
+        <form onsubmit="handleCreate(event)">
+          <div class="input-row">
+            <div class="input-group" style="flex:2">
+              <label>目標網址</label>
+              <input type="url" id="targetUrl" placeholder="https://" required>
+            </div>
+            <div class="input-group" style="min-width:140px;flex:0">
+              <label>自訂短碼</label>
+              <input type="text" id="customCode" placeholder="登入後可使用" disabled>
+            </div>
+            <button type="submit" class="btn btn-primary" style="height:44px">建立</button>
+          </div>
+        </form>
+        <div id="createResult"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">查詢短碼</div>
+      <div class="glass">
+        <div class="input-row">
+          <div class="input-group">
+            <label>輸入短碼</label>
+            <input type="text" id="lookupCode" placeholder="例如：AbCdEf" autocomplete="off">
+          </div>
+          <button class="btn btn-primary" onclick="handleLookup()" style="height:44px">查詢</button>
+        </div>
+        <div id="lookupResult"></div>
+      </div>
+    </div>
+
+    <div class="section" id="myUrlsSection" style="display:none">
+      <div class="section-label">我的短碼</div>
+      <div class="glass">
+        <div id="myUrlsList"><div style="color:var(--text-dim);font-size:0.85rem">載入中...</div></div>
+      </div>
+    </div>
+
+    <footer>
+      <p><a href="/terms">服務條款</a> · <a href="/privacy">隱私權政策</a></p>
+      <p>Copyright &copy; 2026 網址簡化-URL-Shortener. All Rights Reserved.<br>網站製作：@cpg_0429</p>
+    </footer>
+  </div>
+
+  <div id="consentOverlay" class="overlay">
+    <div class="overlay-box">
+      <h2>歡迎使用 網址簡化-URL-Shortener</h2>
+      <p>網址簡化-URL-Shortener 是一個免費的網址縮短服務（URL Shortener），可將長網址轉換為簡潔短連結。使用本服務前，請先閱讀並同意以下條款：</p>
+      <div class="policy-links">
+        <a href="/terms" target="_blank">📄 服務條款</a>
+        <a href="/privacy" target="_blank">🔒 隱私權政策</a>
+      </div>
+      <label><input type="checkbox" id="agreeCheck"> 我已閱讀並同意服務條款與隱私權政策</label>
+      <button class="btn btn-primary" onclick="acceptConsent()" style="width:100%;height:48px;font-size:1rem">開始使用</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let currentUser = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('theme') === 'light') {
+        document.body.classList.add('light');
+        document.getElementById('themeBtn').textContent = '☀️';
+      }
+      if (localStorage.getItem('consent')) {
+        document.getElementById('consentOverlay').classList.add('hidden');
+      }
+      checkAuth();
+    });
+
+    function acceptConsent() {
+      if (!document.getElementById('agreeCheck').checked) {
+        toast('請先勾選同意條款');
+        return;
+      }
+      localStorage.setItem('consent', 'true');
+      document.getElementById('consentOverlay').classList.add('hidden');
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('light');
+      document.getElementById('themeBtn').textContent = isLight ? '☀️' : '🌙';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      clearTimeout(t._hide); t._hide = setTimeout(() => { t.style.display = 'none'; }, 2500);
+    }
+
+    async function checkAuth() {
+      try { const r = await fetch('/api/auth/me'); currentUser = await r.json(); } catch { currentUser = null; }
+      const area = document.getElementById('userArea');
+      const cc = document.getElementById('customCode');
+      const mySection = document.getElementById('myUrlsSection');
+
+      if (currentUser && currentUser.email) {
+        area.innerHTML = `<img src="${currentUser.picture}" alt=""><span class="name">${currentUser.name}</span><button class="btn btn-ghost" onclick="logout()">登出</button>`;
+        cc.disabled = false; cc.placeholder = '自訂短碼（選填）';
+        mySection.style.display = '';
+        fetchMyUrls();
+      } else {
+        area.innerHTML = `<button class="btn btn-ghost" onclick="login()" style="color:var(--text-muted)">登入</button>`;
+        cc.disabled = true; cc.placeholder = '登入後可使用自訂短碼';
+        mySection.style.display = 'none';
+      }
+    }
+
+    function login() { window.location.href = '/api/auth/google'; }
+    async function logout() {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      currentUser = null; await checkAuth(); toast('已登出');
+    }
+
+    async function fetchMyUrls() {
+      const div = document.getElementById('myUrlsList');
+      try {
+        const r = await fetch('/api/my-urls');
+        const data = await r.json();
+        if (!r.ok || !data.length) { div.innerHTML = '<div style="color:var(--text-dim);font-size:0.85rem">尚無任何短碼</div>'; return; }
+        div.innerHTML = '<div class="my-list">' + data.map(u => `
+          <div class="my-item">
+            <span class="code">/${u.code}</span>
+            <span class="target" title="${u.targetUrl}">${u.targetUrl}</span>
+            <span class="clicks">${u.clicks} 次</span>
+            <span class="actions">
+              <button class="btn btn-sm btn-copy" onclick="copyText('${location.origin}/${u.code}', this)">複製</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteMyUrl('${u.code}')">刪除</button>
+            </span>
+          </div>`).join('') + '</div>';
+      } catch { div.innerHTML = '<div style="color:var(--error);font-size:0.85rem">讀取失敗</div>'; }
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '✓'; btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = '複製'; btn.classList.remove('copied'); }, 1800);
+      });
+    }
+
+    async function handleCreate(e) {
+      e.preventDefault();
+      const targetUrl = document.getElementById('targetUrl').value.trim();
+      const customCode = document.getElementById('customCode').value.trim();
+      const div = document.getElementById('createResult');
+      try {
+        const r = await fetch('/api/shorten', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ targetUrl, customCode }) });
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error);
+        div.innerHTML = `<div class="result-box"><div class="result-body"><div class="result-label">短網址</div><div class="result-url">${location.origin}/${data.code}</div><div class="result-meta">${customCode ? '永不過期' : '100 天後過期'}</div></div><button class="btn-copy" onclick="copyText('${location.origin}/${data.code}', this)">複製</button></div>`;
+        lastCreatedCode = data.code;
+        document.getElementById('targetUrl').value = ''; document.getElementById('customCode').value = '';
+        if (currentUser) fetchMyUrls();
+      } catch (err) { div.innerHTML = `<div style="color:var(--error);margin-top:0.75rem;font-size:0.85rem">${err.message}</div>`; }
+    }
+
+    async function handleLookup() {
+      const code = document.getElementById('lookupCode').value.trim();
+      const div = document.getElementById('lookupResult');
+      if (!code) { div.innerHTML = ''; return; }
+      div.innerHTML = '<div style="color:var(--text-dim);margin-top:0.75rem;font-size:0.85rem">查詢中...</div>';
+      try {
+        const r = await fetch('/api/lookup?code=' + encodeURIComponent(code));
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error);
+        div.innerHTML = `<div class="result-box"><div class="result-body"><div class="result-label">目標網址</div><div class="result-url">${data.targetUrl}</div><div class="result-meta">點擊次數：${data.clicks}${currentUser ? ' · <a href="#" onclick="deleteCode(\'' + code + '\');return false">刪除此短碼</a>' : ''}</div></div><button class="btn-copy" onclick="copyText('${data.targetUrl}', this)">複製網址</button></div>`;
+      } catch (err) { div.innerHTML = `<div style="color:var(--error);margin-top:0.75rem;font-size:0.85rem">${err.message}</div>`; }
+    }
+
+    async function deleteCode(code) {
+      if (!confirm(`確定要刪除 /${code} 嗎？`)) return;
+      try {
+        const r = await fetch('/api/delete?code=' + encodeURIComponent(code), { method: 'DELETE' });
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error);
+        toast('已刪除 /' + code);
+        if (code === lastCreatedCode) {
+          document.getElementById('createResult').innerHTML = '';
+          lastCreatedCode = '';
+        }
+        document.getElementById('lookupCode').value = ''; document.getElementById('lookupResult').innerHTML = '';
+        if (currentUser) fetchMyUrls();
+      } catch (err) { toast('刪除失敗：' + err.message); }
+    }
+
+    let lastCreatedCode = '';
+
+    async function deleteMyUrl(code) {
+      if (!confirm(`確定要刪除 /${code} 嗎？`)) return;
+      try {
+        const r = await fetch('/api/delete?code=' + encodeURIComponent(code), { method: 'DELETE' });
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error);
+        toast('已刪除 /' + code);
+        if (code === lastCreatedCode) {
+          document.getElementById('createResult').innerHTML = '';
+          lastCreatedCode = '';
+        }
+        document.getElementById('lookupCode').value = '';
+        document.getElementById('lookupResult').innerHTML = '';
+        fetchMyUrls();
+      } catch (err) { toast('刪除失敗：' + err.message); }
+    }
+
+    document.getElementById('lookupCode').addEventListener('keydown', e => { if (e.key === 'Enter') handleLookup(); });
+  </script>
+</body>
+</html>

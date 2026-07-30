@@ -1,0 +1,13 @@
+{
+  "name": "url-shortener",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "wrangler pages dev -- npx wrangler pages functions",
+    "deploy": "wrangler pages deploy . --project-name=url-shortener",
+    "db:migrate": "wrangler d1 execute url-shortener --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,7 @@
+name = "url-shortener-proxy"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+routes = [
+  { pattern = "zhidao.dpdns.org", zone_id = "b6d3419c99b5f295526b24f8b8854fc3" },
+]
